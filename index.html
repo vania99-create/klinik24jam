@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Klinik Sawangan Medika 24 Jam – Layanan kesehatan terpercaya di Depok. Dokter umum, BPJS, swab antigen, konsultasi 24 jam. Jl. Raya Sawangan No.3, Depok.">
+<title>Klinik Sawangan Medika 24 Jam | Depok</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #0d5c3a;
+    --green-mid: #1a8a57;
+    --green-light: #2db870;
+    --green-pale: #e8f7ef;
+    --cream: #faf8f3;
+    --white: #ffffff;
+    --text-dark: #1a1a2e;
+    --text-mid: #3d4a5c;
+    --text-light: #6b7a8d;
+    --accent: #f0a500;
+    --red-soft: #e05353;
+    --shadow-sm: 0 2px 12px rgba(13,92,58,0.08);
+    --shadow-md: 0 8px 32px rgba(13,92,58,0.12);
+    --shadow-lg: 0 20px 60px rgba(13,92,58,0.16);
+    --radius: 16px;
+    --radius-sm: 8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(250,248,243,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(13,92,58,0.08);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+    transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: var(--shadow-md); }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo .logo-icon {
+    width: 40px; height: 40px;
+    background: var(--green-deep);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 18px; font-weight: bold;
+  }
+  .nav-logo span {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--green-deep);
+    line-height: 1.2;
+  }
+  .nav-logo small { display: block; font-family: 'DM Sans', sans-serif; font-size: 0.65rem; font-weight: 400; color: var(--text-light); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text-mid); font-size: 0.9rem; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--green-deep); }
+  .nav-cta {
+    background: var(--green-deep); color: white;
+    padding: 10px 22px; border-radius: 50px;
+    text-decoration: none; font-size: 0.88rem; font-weight: 600;
+    transition: background .2s, transform .2s;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .nav-cta:hover { background: var(--green-mid); transform: translateY(-1px); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--green-deep); border-radius: 2px; transition: .3s; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #062d1d 0%, #0d5c3a 50%, #1a8a57 100%);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 100px 5% 60px;
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 20% 80%, rgba(45,184,112,0.15) 0%, transparent 40%),
+                      radial-gradient(circle at 80% 20%, rgba(240,165,0,0.1) 0%, transparent 40%),
+                      radial-gradient(circle at 50% 50%, rgba(255,255,255,0.03) 0%, transparent 60%);
+  }
+  .hero-dots {
+    position: absolute; inset: 0; overflow: hidden;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .hero-inner {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    position: relative; z-index: 1;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #a8f0cc; font-size: 0.8rem; font-weight: 500;
+    padding: 6px 16px; border-radius: 50px;
+    margin-bottom: 24px;
+    animation: fadeInDown .6s ease both;
+  }
+  .hero-badge::before { content: '●'; color: #2db870; font-size: 8px; }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+    font-weight: 700; color: white; line-height: 1.2;
+    margin-bottom: 20px;
+    animation: fadeInUp .7s ease .1s both;
+  }
+  .hero-title em { color: var(--green-light); font-style: normal; }
+  .hero-subtitle {
+    color: rgba(255,255,255,0.75); font-size: 1.05rem;
+    margin-bottom: 36px; max-width: 480px;
+    animation: fadeInUp .7s ease .2s both;
+  }
+  .hero-actions {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fadeInUp .7s ease .3s both;
+  }
+  .btn-primary {
+    background: white; color: var(--green-deep);
+    padding: 14px 28px; border-radius: 50px;
+    text-decoration: none; font-weight: 700; font-size: 0.95rem;
+    display: flex; align-items: center; gap: 8px;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+  .btn-secondary {
+    border: 2px solid rgba(255,255,255,0.4); color: white;
+    padding: 14px 28px; border-radius: 50px;
+    text-decoration: none; font-weight: 600; font-size: 0.95rem;
+    display: flex; align-items: center; gap: 8px;
+    transition: background .2s, border-color .2s;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.1); border-color: white; }
+  .hero-stats {
+    display: flex; gap: 28px; margin-top: 48px;
+    animation: fadeInUp .7s ease .4s both;
+  }
+  .stat { color: white; }
+  .stat-number { font-size: 2rem; font-weight: 700; line-height: 1; color: var(--green-light); }
+  .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.6); margin-top: 4px; }
+  .hero-image-grid {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 200px 200px;
+    gap: 12px; position: relative;
+    animation: fadeInRight .8s ease .2s both;
+  }
+  .hero-img {
+    border-radius: var(--radius); overflow: hidden;
+    position: relative;
+  }
+  .hero-img:first-child { grid-row: span 2; }
+  .hero-img img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(6,45,29,0.6));
+  }
+  .open-badge {
+    position: absolute; bottom: 12px; left: 12px;
+    background: var(--green-light); color: white;
+    padding: 6px 14px; border-radius: 50px;
+    font-size: 0.78rem; font-weight: 700;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .open-badge::before { content: ''; width: 8px; height: 8px; background: white; border-radius: 50%; animation: pulse 2s infinite; }
+
+  /* ─── FLOATING CARD ─── */
+  .floating-card {
+    position: absolute; bottom: -20px; right: -20px;
+    background: white; border-radius: var(--radius);
+    padding: 16px 20px; box-shadow: var(--shadow-lg);
+    min-width: 160px; z-index: 2;
+  }
+  .floating-card .rating { font-size: 1.4rem; font-weight: 700; color: var(--green-deep); }
+  .stars { color: var(--accent); font-size: 0.9rem; }
+  .floating-card small { color: var(--text-light); font-size: 0.75rem; }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 100px 5%; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--green-pale); color: var(--green-deep);
+    font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px;
+    padding: 6px 16px; border-radius: 50px;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 700; color: var(--text-dark);
+    line-height: 1.25; margin-bottom: 16px;
+  }
+  .section-title em { color: var(--green-mid); font-style: normal; }
+  .section-subtitle { color: var(--text-mid); font-size: 1.05rem; max-width: 560px; }
+  .section-header { margin-bottom: 60px; }
+  .section-header.center { text-align: center; }
+  .section-header.center .section-subtitle { margin: 0 auto; }
+
+  /* ─── LAYANAN ─── */
+  #layanan { background: white; }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+  }
+  .service-card {
+    border: 1px solid rgba(13,92,58,0.08);
+    border-radius: var(--radius);
+    padding: 36px 28px;
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+    position: relative; overflow: hidden;
+    cursor: default;
+  }
+  .service-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--green-pale) 0%, transparent 100%);
+    opacity: 0; transition: opacity .3s;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--green-light); }
+  .service-card:hover::before { opacity: 1; }
+  .service-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    background: var(--green-pale); display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; margin-bottom: 20px;
+    position: relative; z-index: 1;
+    transition: background .3s;
+  }
+  .service-card:hover .service-icon { background: var(--green-deep); }
+  .service-card h3 {
+    font-family: 'Playfair Display', serif; font-size: 1.15rem;
+    font-weight: 600; color: var(--text-dark); margin-bottom: 10px;
+    position: relative; z-index: 1;
+  }
+  .service-card p { color: var(--text-mid); font-size: 0.9rem; position: relative; z-index: 1; }
+  .service-tag {
+    display: inline-block; margin-top: 14px;
+    background: var(--green-pale); color: var(--green-deep);
+    font-size: 0.75rem; font-weight: 600; padding: 4px 12px; border-radius: 50px;
+    position: relative; z-index: 1;
+  }
+
+  /* ─── ABOUT ─── */
+  #tentang-kami { background: var(--cream); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .about-images {
+    position: relative; height: 520px;
+  }
+  .about-img-main {
+    position: absolute; top: 0; left: 0;
+    width: 75%; height: 80%;
+    border-radius: var(--radius); overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+  .about-img-secondary {
+    position: absolute; bottom: 0; right: 0;
+    width: 55%; height: 55%;
+    border-radius: var(--radius); overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    border: 4px solid var(--cream);
+  }
+  .about-img-main img, .about-img-secondary img { width: 100%; height: 100%; object-fit: cover; }
+  .about-badge-float {
+    position: absolute; top: 50%; left: 60%;
+    transform: translate(-50%, -50%);
+    background: var(--green-deep); color: white;
+    border-radius: var(--radius); padding: 20px 24px;
+    text-align: center; box-shadow: var(--shadow-lg);
+    z-index: 3;
+  }
+  .about-badge-float .big { font-size: 2rem; font-weight: 700; line-height: 1; }
+  .about-badge-float small { font-size: 0.75rem; opacity: 0.8; }
+  .about-features { display: flex; flex-direction: column; gap: 20px; margin-top: 36px; }
+  .about-feature {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 20px; background: white;
+    border-radius: var(--radius-sm); border: 1px solid rgba(13,92,58,0.06);
+  }
+  .about-feature-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: var(--green-pale); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+  }
+  .about-feature h4 { font-size: 0.95rem; font-weight: 600; color: var(--text-dark); margin-bottom: 4px; }
+  .about-feature p { font-size: 0.85rem; color: var(--text-mid); }
+
+  /* ─── KENAPA KAMI ─── */
+  #kenapa-kami {
+    background: linear-gradient(135deg, #062d1d 0%, #0d5c3a 100%);
+    position: relative; overflow: hidden;
+  }
+  #kenapa-kami::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 70% 30%, rgba(45,184,112,0.12) 0%, transparent 50%);
+  }
+  #kenapa-kami .section-title { color: white; }
+  #kenapa-kami .section-subtitle { color: rgba(255,255,255,0.7); }
+  #kenapa-kami .section-label { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8); }
+  .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; position: relative; z-index: 1; }
+  .why-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius); padding: 32px 24px;
+    text-align: center;
+    transition: background .3s, transform .3s;
+  }
+  .why-card:hover { background: rgba(255,255,255,0.12); transform: translateY(-4px); }
+  .why-card .icon { font-size: 2.2rem; margin-bottom: 16px; }
+  .why-card h3 { font-size: 1rem; font-weight: 600; color: white; margin-bottom: 10px; }
+  .why-card p { font-size: 0.85rem; color: rgba(255,255,255,0.65); line-height: 1.6; }
+
+  /* ─── DOKTER / TIM ─── */
+  #tim { background: white; }
+  .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .doctor-card {
+    border-radius: var(--radius); overflow: hidden;
+    border: 1px solid rgba(13,92,58,0.08);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .doctor-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .doctor-img {
+    height: 220px; background: var(--green-pale);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem;
+    position: relative; overflow: hidden;
+  }
+  .doctor-info { padding: 24px; }
+  .doctor-info h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 600; color: var(--text-dark); }
+  .doctor-info .specialty { color: var(--green-mid); font-size: 0.85rem; font-weight: 500; margin: 4px 0 12px; }
+  .doctor-info p { font-size: 0.85rem; color: var(--text-mid); }
+
+  /* ─── TESTIMONI ─── */
+  #testimoni { background: var(--cream); }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .testi-card {
+    background: white; border-radius: var(--radius); padding: 28px;
+    border: 1px solid rgba(13,92,58,0.06);
+    transition: box-shadow .25s;
+  }
+  .testi-card:hover { box-shadow: var(--shadow-md); }
+  .testi-stars { color: var(--accent); font-size: 0.9rem; margin-bottom: 14px; }
+  .testi-text { color: var(--text-mid); font-size: 0.92rem; line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--green-pale); display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; font-weight: 700; color: var(--green-deep);
+  }
+  .testi-author strong { display: block; font-size: 0.9rem; color: var(--text-dark); }
+  .testi-author small { color: var(--text-light); font-size: 0.78rem; }
+
+  /* ─── HARGA ─── */
+  #harga { background: white; }
+  .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .price-card {
+    border-radius: var(--radius); border: 2px solid rgba(13,92,58,0.1);
+    padding: 36px 28px; position: relative;
+    transition: transform .25s, box-shadow .25s;
+  }
+  .price-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .price-card.featured {
+    border-color: var(--green-mid);
+    background: linear-gradient(135deg, var(--green-pale), white);
+  }
+  .featured-badge {
+    position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+    background: var(--green-deep); color: white;
+    font-size: 0.72rem; font-weight: 700; padding: 5px 16px; border-radius: 50px;
+  }
+  .price-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 600; margin-bottom: 8px; }
+  .price-amount { font-size: 2rem; font-weight: 700; color: var(--green-deep); margin: 16px 0; }
+  .price-amount small { font-size: 0.85rem; color: var(--text-light); font-weight: 400; }
+  .price-card ul { list-style: none; padding: 0; }
+  .price-card li {
+    padding: 8px 0; border-bottom: 1px solid rgba(13,92,58,0.06);
+    font-size: 0.88rem; color: var(--text-mid);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .price-card li::before { content: '✓'; color: var(--green-mid); font-weight: 700; }
+  .price-card li:last-child { border-bottom: none; }
+
+  /* ─── BLOG ─── */
+  #blog { background: var(--cream); }
+  .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .blog-card {
+    background: white; border-radius: var(--radius); overflow: hidden;
+    border: 1px solid rgba(13,92,58,0.06);
+    transition: transform .25s, box-shadow .25s;
+    cursor: pointer;
+  }
+  .blog-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .blog-thumb {
+    height: 200px; overflow: hidden;
+    background: linear-gradient(135deg, var(--green-pale), #d4f0e3);
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem;
+  }
+  .blog-thumb.thumb-1 { background: linear-gradient(135deg, #e8f7ef, #c8edd8); }
+  .blog-thumb.thumb-2 { background: linear-gradient(135deg, #fff3e0, #ffe0b2); }
+  .blog-thumb.thumb-3 { background: linear-gradient(135deg, #e3f2fd, #bbdefb); }
+  .blog-category {
+    position: absolute; top: 14px; left: 14px;
+    background: white; color: var(--green-deep);
+    font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+    padding: 5px 12px; border-radius: 50px;
+    box-shadow: var(--shadow-sm);
+  }
+  .blog-content { padding: 24px; }
+  .blog-meta { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .blog-meta time { font-size: 0.78rem; color: var(--text-light); }
+  .blog-meta .dot { width: 3px; height: 3px; background: var(--text-light); border-radius: 50%; }
+  .blog-meta .read-time { font-size: 0.78rem; color: var(--text-light); }
+  .blog-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 600; color: var(--text-dark);
+    line-height: 1.4; margin-bottom: 10px;
+  }
+  .blog-content p { font-size: 0.88rem; color: var(--text-mid); margin-bottom: 16px; }
+  .blog-read-more { color: var(--green-mid); font-size: 0.85rem; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 6px; }
+  .blog-read-more:hover { color: var(--green-deep); }
+
+  /* ─── ARTIKEL MODAL ─── */
+  .article-overlay {
+    position: fixed; inset: 0; z-index: 2000;
+    background: rgba(0,0,0,0.7); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .article-overlay.open { display: flex; }
+  .article-modal {
+    background: white; border-radius: var(--radius);
+    max-width: 800px; width: 100%; max-height: 90vh;
+    overflow-y: auto;
+    padding: 48px;
+    position: relative;
+    animation: modalIn .35s ease;
+  }
+  .article-close {
+    position: sticky; top: 0; float: right;
+    background: var(--green-deep); color: white;
+    border: none; width: 36px; height: 36px; border-radius: 50%;
+    cursor: pointer; font-size: 1.1rem;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+  }
+  .article-modal h1 { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--text-dark); margin-bottom: 8px; line-height: 1.3; }
+  .article-modal .meta-desc { font-size: 0.92rem; color: var(--text-mid); font-style: italic; border-left: 3px solid var(--green-mid); padding-left: 14px; margin-bottom: 24px; }
+  .article-modal .art-meta { display: flex; gap: 16px; margin-bottom: 28px; font-size: 0.82rem; color: var(--text-light); }
+  .article-modal h2 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 600; color: var(--text-dark); margin: 28px 0 12px; }
+  .article-modal h3 { font-size: 1.05rem; font-weight: 600; color: var(--green-deep); margin: 20px 0 8px; }
+  .article-modal p { color: var(--text-mid); font-size: 0.93rem; line-height: 1.8; margin-bottom: 16px; }
+  .article-modal ul { padding-left: 20px; margin-bottom: 16px; }
+  .article-modal li { color: var(--text-mid); font-size: 0.93rem; line-height: 1.8; margin-bottom: 6px; }
+  .article-modal .art-img {
+    width: 100%; height: 220px; object-fit: cover;
+    border-radius: var(--radius-sm); margin: 20px 0;
+    background: var(--green-pale); display: flex; align-items: center; justify-content: center;
+    font-size: 4rem; overflow: hidden;
+  }
+  .article-cta {
+    background: var(--green-pale); border-radius: var(--radius-sm);
+    padding: 20px 24px; margin-top: 28px; text-align: center;
+  }
+  .article-cta p { color: var(--green-deep); font-weight: 600; margin: 0 0 12px; }
+  .article-cta a {
+    background: var(--green-deep); color: white;
+    padding: 12px 28px; border-radius: 50px;
+    text-decoration: none; font-weight: 600; font-size: 0.9rem;
+  }
+  .internal-link { color: var(--green-mid); text-decoration: underline; font-weight: 500; cursor: pointer; }
+
+  /* ─── LOKASI ─── */
+  #lokasi { background: white; }
+  .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .contact-info { display: flex; flex-direction: column; gap: 20px; }
+  .contact-item { display: flex; gap: 16px; align-items: flex-start; }
+  .contact-icon {
+    width: 48px; height: 48px; flex-shrink: 0;
+    background: var(--green-pale); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+  }
+  .contact-item strong { display: block; font-size: 0.95rem; color: var(--text-dark); margin-bottom: 4px; }
+  .contact-item span { color: var(--text-mid); font-size: 0.9rem; line-height: 1.5; }
+  .map-embed {
+    border-radius: var(--radius); overflow: hidden;
+    box-shadow: var(--shadow-md); height: 380px;
+  }
+  .map-embed iframe { width: 100%; height: 100%; border: none; }
+  .social-links { display: flex; gap: 12px; margin-top: 28px; }
+  .social-btn {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 18px; border-radius: 50px;
+    text-decoration: none; font-size: 0.85rem; font-weight: 600;
+    transition: transform .2s, opacity .2s;
+  }
+  .social-btn:hover { transform: translateY(-2px); opacity: 0.9; }
+  .social-btn.wa { background: #25D366; color: white; }
+  .social-btn.ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: white; }
+  .social-btn.fb { background: #1877F2; color: white; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--text-dark); color: white;
+    padding: 60px 5% 30px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+  .footer-brand .logo { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--green-light); margin-bottom: 14px; }
+  .footer-brand p { color: rgba(255,255,255,0.55); font-size: 0.88rem; line-height: 1.7; }
+  footer h4 { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.4); margin-bottom: 20px; }
+  footer ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  footer ul a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.88rem; transition: color .2s; }
+  footer ul a:hover { color: var(--green-light); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 28px; display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom p { color: rgba(255,255,255,0.4); font-size: 0.82rem; }
+
+  /* ─── CTA STRIP ─── */
+  .cta-strip {
+    background: var(--green-mid);
+    padding: 24px 5%; display: flex; align-items: center; justify-content: center;
+    gap: 24px; flex-wrap: wrap; text-align: center;
+  }
+  .cta-strip p { color: white; font-weight: 600; font-size: 1.05rem; }
+  .cta-strip a {
+    background: white; color: var(--green-deep);
+    padding: 12px 28px; border-radius: 50px;
+    text-decoration: none; font-weight: 700; font-size: 0.9rem;
+    transition: transform .2s;
+  }
+  .cta-strip a:hover { transform: scale(1.04); }
+
+  /* ─── WHATSAPP FLOAT ─── */
+  .wa-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    background: #25D366; color: white;
+    width: 58px; height: 58px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+    text-decoration: none; transition: transform .2s;
+    animation: bounce 3s ease-in-out infinite;
+  }
+  .wa-float:hover { transform: scale(1.1); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeInRight { from { opacity: 0; transform: translateX(32px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  @keyframes modalIn { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: scale(1); } }
+
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 0 4%; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-image-grid { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-images { height: 300px; }
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+    .team-grid { grid-template-columns: 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .price-grid { grid-template-columns: 1fr; }
+    .blog-grid { grid-template-columns: 1fr; }
+    .location-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    section { padding: 70px 4%; }
+    .article-modal { padding: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#">
+    <div class="logo-icon">✚</div>
+    <span>Klinik Sawangan Medika<small>24 Jam • Depok</small></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#layanan">Layanan</a></li>
+    <li><a href="#tentang-kami">Tentang</a></li>
+    <li><a href="#harga">Tarif</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#lokasi">Kontak</a></li>
+  </ul>
+  <a class="nav-cta" href="https://wa.me/6285811013505" target="_blank">📞 Hubungi Kami</a>
+  <div class="hamburger" onclick="toggleMenu(this)">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="beranda">
+  <div id="hero">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-dots"></div>
+    <div class="hero-inner container">
+      <div class="hero-text">
+        <div class="hero-badge">🏥 Melayani Sejak 2010</div>
+        <h1 class="hero-title">Kesehatan Anda,<br>Prioritas Kami <em>24 Jam</em></h1>
+        <p class="hero-subtitle">Klinik Sawangan Medika hadir untuk keluarga Depok dengan layanan dokter umum, pemeriksaan lengkap, dan penanganan darurat kapan pun Anda butuhkan.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="https://wa.me/6285811013505" target="_blank">💬 Konsultasi Sekarang</a>
+          <a class="btn-secondary" href="#layanan">Lihat Layanan →</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><div class="stat-number">24/7</div><div class="stat-label">Buka Setiap Hari</div></div>
+          <div class="stat"><div class="stat-number">4.0★</div><div class="stat-label">Rating Google</div></div>
+          <div class="stat"><div class="stat-number">BPJS</div><div class="stat-label">Melayani BPJS</div></div>
+        </div>
+      </div>
+      <div class="hero-image-grid">
+        <div class="hero-img" style="grid-row:span 2">
+          <img src="gedungdepan.webp" alt="Klinik Sawangan Medika tampak depan" onerror="this.style.display='none';this.parentElement.style.background='#1a8a57'">
+          <div class="hero-img-overlay"></div>
+          <div class="open-badge">Buka 24 Jam</div>
+        </div>
+        <div class="hero-img">
+          <img src="resepsionis.webp" alt="Resepsionis klinik" onerror="this.style.display='none';this.parentElement.style.background='#0d5c3a'">
+          <div class="hero-img-overlay"></div>
+        </div>
+        <div class="hero-img">
+          <img src="ruangtunggu.webp" alt="Ruang tunggu klinik" onerror="this.style.display='none';this.parentElement.style.background='#062d1d'">
+          <div class="hero-img-overlay"></div>
+        </div>
+        <div class="floating-card">
+          <div class="rating">4.0</div>
+          <div class="stars">★★★★☆</div>
+          <small>63 Ulasan Google</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LAYANAN -->
+<section id="layanan">
+  <div class="container">
+    <div class="section-header center reveal">
+      <div class="section-label">🩺 Layanan Kami</div>
+      <h2 class="section-title">Solusi Kesehatan <em>Lengkap</em> dalam Satu Tempat</h2>
+      <p class="section-subtitle">Dari pemeriksaan rutin hingga penanganan darurat, kami siap melayani dengan profesional dan penuh empati.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">👨‍⚕️</div>
+        <h3>Dokter Umum 24 Jam</h3>
+        <p>Konsultasi dan pemeriksaan langsung dengan dokter umum berpengalaman kapan pun Anda membutuhkan, termasuk malam hari dan hari libur.</p>
+        <span class="service-tag">Tersedia 24 Jam</span>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🩺</div>
+        <h3>Pemeriksaan Umum</h3>
+        <p>Cek kesehatan lengkap meliputi tekanan darah, gula darah, kolesterol, asam urat, dan berbagai pemeriksaan fisik lainnya.</p>
+        <span class="service-tag">Terjangkau</span>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">💉</div>
+        <h3>Tindakan Medis</h3>
+        <p>Penjahitan luka, perawatan luka, suntik, infus, dan berbagai tindakan medis darurat yang cepat dan steril.</p>
+        <span class="service-tag">Darurat Siap</span>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🧪</div>
+        <h3>Laboratorium</h3>
+        <p>Tes darah, urine, rapid test, swab antigen, dan pemeriksaan laboratorium lainnya dengan hasil cepat dan akurat.</p>
+        <span class="service-tag">Hasil Cepat</span>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">📋</div>
+        <h3>Layanan BPJS</h3>
+        <p>Klinik kami menerima pasien BPJS Kesehatan. Antre lebih pendek, pelayanan lebih cepat dibanding puskesmas.</p>
+        <span class="service-tag">BPJS Diterima</span>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">💊</div>
+        <h3>Apotek & Obat</h3>
+        <p>Apotek terintegrasi dengan klinik menyediakan obat-obatan lengkap, vitamin, dan suplemen kesehatan keluarga.</p>
+        <span class="service-tag">Obat Lengkap</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TENTANG -->
+<section id="tentang-kami">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-images reveal">
+        <div class="about-img-main">
+          <img src="ruangan.webp" alt="Ruang periksa Klinik Sawangan Medika" onerror="this.style.background='#d4f0e3'">
+        </div>
+        <div class="about-img-secondary">
+          <img src="resepsionis.webp" alt="Resepsionis pendaftaran" onerror="this.style.background='#0d5c3a'">
+        </div>
+        <div class="about-badge-float">
+          <div class="big">24<span style="font-size:1rem">/7</span></div>
+          <small>Selalu Hadir<br>Untuk Anda</small>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <div class="section-label">🏥 Tentang Kami</div>
+        <h2 class="section-title">Klinik Terpercaya di <em>Jantung Sawangan</em></h2>
+        <p style="color:var(--text-mid);margin-bottom:24px;font-size:1rem;line-height:1.8">Klinik Sawangan Medika berdiri dengan misi sederhana tapi mulia: memastikan setiap warga Depok mendapat akses layanan kesehatan yang cepat, terjangkau, dan berkualitas—kapan pun mereka butuhkan.</p>
+        <p style="color:var(--text-mid);margin-bottom:32px;font-size:0.95rem;line-height:1.8">Berlokasi strategis di Jl. Raya Sawangan No.3, kami melayani ribuan pasien setiap bulan dengan tenaga medis terlatih, fasilitas bersih, dan sistem pelayanan yang ramah. BPJS diterima, parkir gratis tersedia.</p>
+        <div class="about-features">
+          <div class="about-feature">
+            <div class="about-feature-icon">🕐</div>
+            <div>
+              <h4>Buka 24 Jam Tanpa Hari Libur</h4>
+              <p>Dokter jaga siap melayani Anda bahkan di hari raya dan tengah malam.</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">✅</div>
+            <div>
+              <h4>Terdaftar & Berizin Resmi</h4>
+              <p>Operasional klinik sesuai standar Kemenkes RI dengan tenaga medis berlisensi.</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">🅿️</div>
+            <div>
+              <h4>Parkir Gratis & Mudah Diakses</h4>
+              <p>Area parkir luas tersedia untuk kendaraan roda dua dan empat.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KENAPA KAMI -->
+<section id="kenapa-kami">
+  <div class="container">
+    <div class="section-header center reveal">
+      <div class="section-label">💚 Keunggulan Kami</div>
+      <h2 class="section-title" style="color:white">Mengapa Pasien Memilih <em style="color:var(--green-light)">Kami?</em></h2>
+      <p class="section-subtitle">Bukan sekadar klinik biasa — kami membangun hubungan jangka panjang dengan pasien dan keluarga mereka.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="icon">⚡</div>
+        <h3>Pelayanan Cepat</h3>
+        <p>Antrean terkelola dengan baik. Tidak perlu menunggu berjam-jam seperti di fasilitas lain.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="icon">💰</div>
+        <h3>Tarif Terjangkau</h3>
+        <p>Harga transparan dan bersahabat. Pemeriksaan umum mulai dari harga yang sangat terjangkau.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="icon">🤝</div>
+        <h3>Dokter Berpengalaman</h3>
+        <p>Tim dokter kami profesional, komunikatif, dan selalu meluangkan waktu menjelaskan kondisi pasien.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="icon">🏠</div>
+        <h3>Lokasi Strategis</h3>
+        <p>Mudah dijangkau dari berbagai penjuru Sawangan dan sekitarnya. Tersedia di Google Maps.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONI -->
+<section id="testimoni">
+  <div class="container">
+    <div class="section-header center reveal">
+      <div class="section-label">⭐ Ulasan Pasien</div>
+      <h2 class="section-title">Apa Kata Pasien <em>Kami?</em></h2>
+      <p class="section-subtitle">Kepuasan pasien adalah kebanggaan terbesar kami.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Kalau punya BPJS, mending ke sini daripada puskesmas. Tidak perlu antre lama, pelayanan bagus, kliniknya bersih. Tempat yang sangat direkomendasikan dan nyaman."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">A</div>
+          <div><strong>Aditya R.</strong><small>Pasien BPJS</small></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Ruang tunggu luas dan nyaman, parkir ada jadi tidak perlu khawatir. Pelayanan ramah, dokternya sangat menjelaskan secara detail. Semoga jadi langganan keluarga."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">S</div>
+          <div><strong>Sari W.</strong><small>Pasien Umum</small></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Dr. Putri sangat ramah dan informatif saat konsultasi. Harganya terjangkau dan pelayanannya cepat. Sangat merekomendasikan klinik ini untuk keluarga."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">M</div>
+          <div><strong>Maya K.</strong><small>Pasien Baru</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HARGA -->
+<section id="harga">
+  <div class="container">
+    <div class="section-header center reveal">
+      <div class="section-label">💳 Tarif Layanan</div>
+      <h2 class="section-title">Biaya Transparan, <em>Tanpa Kejutan</em></h2>
+      <p class="section-subtitle">Kami percaya transparansi harga adalah bagian dari kepercayaan pasien.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card reveal">
+        <h3>Konsultasi Dokter Umum</h3>
+        <p style="color:var(--text-mid);font-size:0.88rem">Pemeriksaan & konsultasi</p>
+        <div class="price-amount">Rp 50.000 <small>/ kunjungan</small></div>
+        <ul>
+          <li>Anamnesis lengkap</li>
+          <li>Pemeriksaan fisik</li>
+          <li>Diagnosa & resep</li>
+          <li>Surat keterangan sakit</li>
+        </ul>
+      </div>
+      <div class="price-card featured reveal">
+        <div class="featured-badge">Paling Populer</div>
+        <h3>Paket Cek Kesehatan</h3>
+        <p style="color:var(--text-mid);font-size:0.88rem">Pemeriksaan komprehensif</p>
+        <div class="price-amount">Rp 150.000 <small>/ paket</small></div>
+        <ul>
+          <li>Konsultasi dokter</li>
+          <li>Cek darah lengkap</li>
+          <li>Gula darah & kolesterol</li>
+          <li>Tekanan darah</li>
+          <li>Asam urat</li>
+        </ul>
+      </div>
+      <div class="price-card reveal">
+        <h3>Swab Antigen</h3>
+        <p style="color:var(--text-mid);font-size:0.88rem">Dijamin Asli Kemenkes</p>
+        <div class="price-amount">Rp 50.000 <small>/ test</small></div>
+        <ul>
+          <li>Alat resmi Kemenkes</li>
+          <li>Hasil 15–30 menit</li>
+          <li>Sertifikat digital</li>
+          <li>Bukan daur ulang</li>
+        </ul>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:28px;color:var(--text-light);font-size:0.85rem">*Harga dapat berubah sewaktu-waktu. Hubungi kami untuk informasi terkini. BPJS tidak dikenakan biaya tambahan.</p>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">📝 Blog Kesehatan</div>
+      <h2 class="section-title">Tips & Info <em>Kesehatan</em> untuk Anda</h2>
+      <p class="section-subtitle">Edukasi kesehatan dari tim medis kami — mudah dipahami, langsung bisa diterapkan.</p>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card reveal" onclick="openArticle(0)">
+        <div class="blog-thumb thumb-1">
+          🌡️
+          <span class="blog-category">Kesehatan Umum</span>
+        </div>
+        <div class="blog-content">
+          <div class="blog-meta">
+            <time>12 April 2025</time><span class="dot"></span><span class="read-time">7 menit baca</span>
+          </div>
+          <h3>Demam Tengah Malam? Ini Yang Harus Dilakukan Sebelum ke Klinik</h3>
+          <p>Demam mendadak bisa sangat mengkhawatirkan, apalagi kalau muncul di tengah malam. Tapi jangan panik dulu — ada langkah pertolongan pertama yang bisa menyelamatkan situasi.</p>
+          <a class="blog-read-more">Baca Selengkapnya →</a>
+        </div>
+      </div>
+      <div class="blog-card reveal" onclick="openArticle(1)">
+        <div class="blog-thumb thumb-2">
+          🩺
+          <span class="blog-category">BPJS & Klinik</span>
+        </div>
+        <div class="blog-content">
+          <div class="blog-meta">
+            <time>28 Maret 2025</time><span class="dot"></span><span class="read-time">8 menit baca</span>
+          </div>
+          <h3>BPJS vs Bayar Sendiri: Mana Lebih Hemat untuk Berobat ke Klinik?</h3>
+          <p>Pertanyaan ini sering muncul, terutama bagi pasien yang punya dua opsi. Faktanya, jawabannya tidak sesederhana yang kamu bayangkan — tergantung kondisi dan jenis layanan.</p>
+          <a class="blog-read-more">Baca Selengkapnya →</a>
+        </div>
+      </div>
+      <div class="blog-card reveal" onclick="openArticle(2)">
+        <div class="blog-thumb thumb-3">
+          🏥
+          <span class="blog-category">Tips Sehat</span>
+        </div>
+        <div class="blog-content">
+          <div class="blog-meta">
+            <time>15 Maret 2025</time><span class="dot"></span><span class="read-time">9 menit baca</span>
+          </div>
+          <h3>5 Tanda Tubuhmu Minta Periksa ke Dokter Segera (Jangan Ditunda!)</h3>
+          <p>Kita sering meremehkan gejala ringan dan memilih "nunggu sembuh sendiri". Padahal ada beberapa sinyal tubuh yang kalau dibiarkan bisa berujung komplikasi serius.</p>
+          <a class="blog-read-more">Baca Selengkapnya →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOKASI -->
+<section id="lokasi">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">📍 Temukan Kami</div>
+      <h2 class="section-title">Lokasi & <em>Kontak</em></h2>
+      <p class="section-subtitle">Mudah ditemukan, mudah dijangkau — di jantung Sawangan, Depok.</p>
+    </div>
+    <div class="location-grid">
+      <div class="contact-info reveal">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <strong>Alamat</strong>
+            <span>Jl. Raya Sawangan No.3, Mampang, Kec. Pancoran Mas,<br>Kota Depok, Jawa Barat 16433</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <strong>Telepon</strong>
+            <span>(021) 2931-5685<br>WhatsApp: 0858-1101-3505</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <strong>Jam Operasional</strong>
+            <span>Buka 24 Jam • 7 Hari Seminggu<br>Termasuk Hari Libur & Hari Raya</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">💳</div>
+          <div>
+            <strong>Metode Pembayaran</strong>
+            <span>Tunai, Transfer Bank, BPJS Kesehatan,<br>QRIS, Kartu Debit/Kredit</span>
+          </div>
+        </div>
+        <div class="social-links">
+          <a class="social-btn wa" href="https://wa.me/6285811013505" target="_blank">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp
+          </a>
+          <a class="social-btn ig" href="https://instagram.com/kliniksawanganmedika" target="_blank">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            Instagram
+          </a>
+          <a class="social-btn fb" href="https://facebook.com/kliniksawanganmedika" target="_blank">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Facebook
+          </a>
+        </div>
+      </div>
+      <div class="map-embed reveal">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.569824600781!2d106.79934507601705!3d-6.394436193594386!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2c69e945b49d1d5b%3A0x6dba66bdf3e0f47!2sKlinik%20Sawangan%20Medika%2024%20Jam!5e0!3m2!1sen!2sid!4v1714823400000!5m2!1sen!2sid"
+          allowfullscreen loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<div class="cta-strip">
+  <p>🚑 Butuh pertolongan medis sekarang? Kami siap 24 jam!</p>
+  <a href="https://wa.me/6285811013505" target="_blank">Hubungi via WhatsApp</a>
+  <a href="tel:02129315685" style="background:transparent;border:2px solid white;color:white;padding:12px 28px;border-radius:50px;text-decoration:none;font-weight:700;font-size:0.9rem;">Telepon Langsung</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">✚ Klinik Sawangan Medika</div>
+        <p>Memberikan layanan kesehatan 24 jam yang terpercaya, terjangkau, dan berorientasi pada kenyamanan pasien dan keluarga di Depok sejak 2010.</p>
+        <div style="display:flex;gap:12px;margin-top:20px">
+          <a href="https://wa.me/6285811013505" target="_blank" style="color:#25D366;font-size:1.5rem;text-decoration:none">📱</a>
+          <a href="https://instagram.com/kliniksawanganmedika" target="_blank" style="color:#E1306C;font-size:1.5rem;text-decoration:none">📸</a>
+          <a href="https://facebook.com/kliniksawanganmedika" target="_blank" style="color:#1877F2;font-size:1.5rem;text-decoration:none">👍</a>
+        </div>
+      </div>
+      <div>
+        <h4>Layanan</h4>
+        <ul>
+          <li><a href="#layanan">Dokter Umum</a></li>
+          <li><a href="#layanan">Cek Kesehatan</a></li>
+          <li><a href="#layanan">Tindakan Medis</a></li>
+          <li><a href="#layanan">Laboratorium</a></li>
+          <li><a href="#layanan">BPJS</a></li>
+          <li><a href="#layanan">Apotek</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Informasi</h4>
+        <ul>
+          <li><a href="#tentang-kami">Tentang Kami</a></li>
+          <li><a href="#harga">Tarif Layanan</a></li>
+          <li><a href="#testimoni">Ulasan Pasien</a></li>
+          <li><a href="#blog">Blog Kesehatan</a></li>
+          <li><a href="#lokasi">Lokasi & Kontak</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontak</h4>
+        <ul>
+          <li><a href="tel:02129315685">(021) 2931-5685</a></li>
+          <li><a href="https://wa.me/6285811013505">WA: 0858-1101-3505</a></li>
+          <li><a href="mailto:info@kliniksawangan.com">info@kliniksawangan.com</a></li>
+          <li><a href="#lokasi">Jl. Raya Sawangan No.3</a></li>
+          <li><a href="#lokasi">Depok, Jawa Barat 16433</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Klinik Sawangan Medika 24 Jam. Semua hak dilindungi.</p>
+      <p style="color:rgba(255,255,255,0.3)">Terdaftar & Berizin Kemenkes RI</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a class="wa-float" href="https://wa.me/6285811013505" target="_blank" title="Chat WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- ARTICLE MODAL -->
+<div class="article-overlay" id="articleOverlay" onclick="closeArticleOnOverlay(event)">
+  <div class="article-modal" id="articleModal">
+    <button class="article-close" onclick="closeArticle()">✕</button>
+    <div id="articleContent"></div>
+  </div>
+</div>
+
+<script>
+// NAV SCROLL
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// HAMBURGER
+function toggleMenu(el) {
+  el.classList.toggle('active');
+}
+
+// REVEAL ANIMATION
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ARTICLES DATA
+const articles = [
+  {
+    title: "Demam Tengah Malam? Ini Yang Harus Dilakukan Sebelum ke Klinik",
+    metaDesc: "Demam mendadak di malam hari bisa panik — tapi ada langkah pertolongan pertama yang bisa kamu lakukan sebelum ke klinik 24 jam terdekat.",
+    date: "12 April 2025",
+    readTime: "7 menit baca",
+    category: "Kesehatan Umum",
+    emoji: "🌡️",
+    keyword: "demam tengah malam",
+    content: `
+      <h2>🔴 Attention: Kenapa Demam Malam Lebih Mengkhawatirkan?</h2>
+      <p>Jam 2 pagi. Anak kamu tiba-tiba menangis, kulitnya panas, napasnya lebih cepat dari biasanya. Atau mungkin kamu sendiri yang terbangun dengan kepala berdenyut dan seluruh badan terasa seperti dibakar. Familiar? Demam tengah malam memang punya cara tersendiri untuk membuat kita panik.</p>
+      <p>Yang bikin deg-degan, suhu tubuh manusia secara alami memang lebih tinggi di malam hari — ini disebut <em>circadian rhythm</em> atau ritme sirkadian. Jadi, demam yang tadinya 37,5°C di siang hari bisa melonjak jadi 38,5–39°C saat malam. Bukan karena kondisi makin parah, tapi memang begitulah cara kerja tubuh kita.</p>
+      <p>Tapi bukan berarti semua demam malam bisa dianggap remeh. Ada beberapa sinyal yang perlu kamu waspadai — dan ada langkah pertolongan pertama yang kalau dilakukan dengan benar, bisa memberi waktu berharga sebelum kamu tiba di <a class="internal-link" onclick="document.getElementById('lokasi').scrollIntoView({behavior:'smooth'});closeArticle()">klinik terdekat</a>.</p>
+
+      <h2>💡 Interest: Pahami Dulu — Demam Itu Bukan Musuh</h2>
+      <p>Sebelum panik, penting untuk tahu: demam bukan penyakit. Demam adalah <em>respons imun</em> tubuh melawan infeksi. Saat virus atau bakteri masuk, sistem kekebalan kita meningkatkan suhu untuk menciptakan lingkungan yang tidak nyaman bagi "penyusup" tersebut.</p>
+      <p>Demam ringan (37,5–38,5°C) sebenarnya membantu proses penyembuhan. Masalah baru muncul ketika:</p>
+      <ul>
+        <li>Suhu di atas 39,5°C dan tidak turun setelah diberi obat</li>
+        <li>Demam lebih dari 3 hari berturut-turut</li>
+        <li>Muncul kejang (terutama pada anak)</li>
+        <li>Disertai sesak napas, leher kaku, atau ruam merah</li>
+        <li>Penderita tidak sadar atau sangat lesu</li>
+      </ul>
+      <p>Untuk anak di bawah 3 bulan, demam berapapun = segera ke dokter. Tidak ada negosiasi di sini.</p>
+
+      <div class="art-img" style="background:linear-gradient(135deg,#e8f7ef,#c8edd8)">🌡️</div>
+      <p style="font-size:0.8rem;color:var(--text-light);text-align:center">Ilustrasi: pemeriksaan suhu tubuh — langkah pertama yang krusial</p>
+
+      <h2>✅ Desire: Langkah Konkret yang Bisa Kamu Lakukan Malam Ini</h2>
+      <h3>1. Ukur Suhu dengan Termometer yang Tepat</h3>
+      <p>Gunakan termometer digital aksila (ketiak) atau telinga. Jangan andalkan "perasaan tangan" — terlalu subjektif. Catat suhunya, karena dokter akan menanyakan ini.</p>
+      <h3>2. Berikan Antipiretik yang Sesuai</h3>
+      <p>Paracetamol (acetaminophen) adalah pilihan pertama yang aman untuk semua usia. Untuk dewasa: 500–1000mg per dosis. Untuk anak: sesuaikan dengan berat badan (10–15mg/kgBB). Ibuprofen bisa digunakan pada anak di atas 6 bulan, tapi hindari untuk yang punya masalah lambung.</p>
+      <h3>3. Kompres dengan Air Hangat (Bukan Dingin!)</h3>
+      <p>Ini sering salah kaprah. Kompres air dingin atau es justru membuat tubuh bereaksi menggigil, yang malah meningkatkan suhu. Gunakan air hangat (sekitar 30–35°C) di dahi, leher, dan ketiak.</p>
+      <h3>4. Pastikan Cairan Cukup</h3>
+      <p>Demam = cairan banyak keluar lewat keringat. Minum air putih, oralit, atau sup hangat. Hindari minuman berkafein atau bersoda yang justru memperparah dehidrasi.</p>
+      <h3>5. Kenakan Pakaian Tipis</h3>
+      <p>Jangan selimuti penderita demam dengan selimut tebal — ini menjebak panas tubuh. Biarkan panas "bernapas" keluar melalui kulit.</p>
+
+      <div class="art-img" style="background:linear-gradient(135deg,#fff3e0,#ffe0b2)">💊</div>
+      <p style="font-size:0.8rem;color:var(--text-light);text-align:center">Ilustrasi: penanganan demam di rumah sebelum ke dokter</p>
+
+      <h2>📞 Action: Kapan Harus Segera ke Klinik?</h2>
+      <p>Pertolongan pertama di atas hanya untuk manajemen awal. Jika dalam 2 jam suhu tidak turun, atau muncul gejala yang disebutkan di atas, jangan tunda — segera datang ke <a class="internal-link" onclick="document.getElementById('lokasi').scrollIntoView({behavior:'smooth'});closeArticle()">Klinik Sawangan Medika yang buka 24 jam</a>.</p>
+      <p>Tim medis kami siap menangani demam dari segala usia, kapan pun Anda datang. Tidak perlu janji sebelumnya. Tidak perlu menunggu pagi.</p>
+      <div class="article-cta">
+        <p>🏥 Dokter kami siap melayani Anda malam ini juga</p>
+        <a href="https://wa.me/6285811013505" target="_blank">Konsultasi via WhatsApp →</a>
+      </div>
+    `
+  },
+  {
+    title: "BPJS vs Bayar Sendiri: Mana Lebih Hemat untuk Berobat ke Klinik?",
+    metaDesc: "Pilih BPJS atau bayar sendiri saat ke klinik? Jawaban sebenarnya tergantung kondisi — pelajari plus minusnya di sini.",
+    date: "28 Maret 2025",
+    readTime: "8 menit baca",
+    category: "BPJS & Klinik",
+    emoji: "🩺",
+    keyword: "BPJS vs bayar sendiri klinik",
+    content: `
+      <h2>🔴 Attention: Pertanyaan yang Hampir Semua Pasien Tanyakan</h2>
+      <p>Setiap bulan iuran BPJS terus terpotong — tapi pas benar-benar sakit, banyak orang malah memilih bayar sendiri. Kenapa? Alasannya beragam: takut antre panjang, bingung prosedurnya, atau merasa "tanggung" kalau cuma sakit ringan.</p>
+      <p>Di sisi lain, ada juga yang mati-matian memaksakan pakai BPJS untuk pemeriksaan yang sebenarnya bisa diselesaikan dengan bayar di tempat — dan justru membuang waktu berjam-jam.</p>
+      <p>Setelah mendengar ratusan cerita pasien di <a class="internal-link" onclick="document.getElementById('layanan').scrollIntoView({behavior:'smooth'});closeArticle()">klinik kami</a>, saya ingin coba jelaskan dengan jujur: mana yang lebih worth it, dan kapan.</p>
+
+      <h2>💡 Interest: Pahami Dulu Cara Kerja Keduanya</h2>
+      <p>BPJS Kesehatan di klinik tingkat pertama (faskes 1) adalah <em>zero cost</em> untuk pasien. Kamu tidak perlu bayar apapun untuk konsultasi dokter, tindakan medis dasar, dan obat-obatan yang termasuk dalam formularium BPJS.</p>
+      <p>Tapi ada trade-off-nya. Karena BPJS menggunakan sistem kapitasi, klinik menerima pembayaran tetap per peserta per bulan — artinya ada batasan jenis dan jumlah pelayanan yang bisa diberikan secara gratis. Beberapa pemeriksaan tambahan mungkin tidak ter-cover, atau kamu perlu dirujuk dulu ke RS.</p>
+      <p>Bayar sendiri (out-of-pocket) memberikan fleksibilitas lebih: pilih dokter, pilih waktu, langsung dapat layanan tanpa prosedur panjang. Tapi jelas ada biayanya.</p>
+
+      <div class="art-img" style="background:linear-gradient(135deg,#e8f7ef,#c8edd8)">💳</div>
+      <p style="font-size:0.8rem;color:var(--text-light);text-align:center">Ilustrasi: perbandingan metode pembayaran layanan kesehatan</p>
+
+      <h2>✅ Desire: Panduan Praktis Memilih</h2>
+      <h3>Gunakan BPJS Jika:</h3>
+      <ul>
+        <li>Sakit yang butuh perawatan jangka panjang (hipertensi, diabetes, asma)</li>
+        <li>Butuh rujukan ke spesialis atau RS</li>
+        <li>Pengobatan rutin dengan obat-obatan mahal</li>
+        <li>Tindakan medis yang biayanya besar (bedah minor, dll)</li>
+        <li>Kamu tidak sedang terburu-buru</li>
+      </ul>
+      <h3>Bayar Sendiri Lebih Praktis Jika:</h3>
+      <ul>
+        <li>Sakit ringan yang butuh penanganan cepat (demam, flu, luka ringan)</li>
+        <li>Berobat malam hari atau di luar jam operasional puskesmas</li>
+        <li>Butuh surat keterangan sakit cepat untuk keperluan kerja/sekolah</li>
+        <li>Pemeriksaan laboratorium kilat yang tidak tercover BPJS</li>
+        <li>Ingin konsultasi lebih personal dan tidak terbatas waktu</li>
+      </ul>
+      <p>Di <a class="internal-link" onclick="document.getElementById('layanan').scrollIntoView({behavior:'smooth'});closeArticle()">Klinik Sawangan Medika</a>, keduanya diterima. Tim kami terbiasa membantu pasien memilih opsi yang paling sesuai dengan kondisi dan kebutuhan mereka.</p>
+
+      <div class="art-img" style="background:linear-gradient(135deg,#f3e5f5,#e1bee7)">📋</div>
+      <p style="font-size:0.8rem;color:var(--text-light);text-align:center">Ilustrasi: diskusi pilihan layanan bersama petugas klinik</p>
+
+      <h2>📞 Action: Tidak Perlu Bingung — Tanya Dulu</h2>
+      <p>Masih bingung pilih yang mana? Atau mau tahu layanan apa saja yang tercover BPJS di klinik kami? Langsung tanya via WhatsApp atau datang langsung — kami senang membantu menavigasi pilihan terbaik untuk kondisi kamu.</p>
+      <div class="article-cta">
+        <p>💬 Tanya soal BPJS & layanan klinik kami secara gratis</p>
+        <a href="https://wa.me/6285811013505" target="_blank">Chat WhatsApp Sekarang →</a>
+      </div>
+    `
+  },
+  {
+    title: "5 Tanda Tubuhmu Minta Periksa ke Dokter Segera",
+    metaDesc: "Ada gejala yang sering diabaikan padahal butuh penanganan dokter segera. Kenali 5 tanda tubuhmu sebelum terlambat.",
+    date: "15 Maret 2025",
+    readTime: "9 menit baca",
+    category: "Tips Sehat",
+    emoji: "🏥",
+    keyword: "tanda harus ke dokter",
+    content: `
+      <h2>🔴 Attention: "Nanti Juga Sembuh Sendiri" — Kalimat yang Sering Berakhir Menyesal</h2>
+      <p>Kita semua pernah melakukannya. Badan mulai aneh, ada rasa tidak nyaman yang tidak biasa — tapi kita tetap melanjutkan aktivitas sambil berharap itu hilang sendiri. Terkadang memang hilang. Tapi kadang, penundaan itu punya harga yang mahal.</p>
+      <p>Bukan bermaksud menakut-nakuti. Tapi sebagai klinik yang setiap hari menerima pasien, kami sering melihat kondisi yang "kalau datang lebih awal" bisa ditangani jauh lebih mudah. Sayang sekali.</p>
+      <p>Jadi hari ini saya mau berbagi 5 sinyal tubuh yang sebaiknya tidak kamu tunda untuk diperiksa ke <a class="internal-link" onclick="document.getElementById('layanan').scrollIntoView({behavior:'smooth'});closeArticle()">dokter</a>. Bukan karena semuanya pasti serius — tapi karena lebih baik tahu daripada menyesal.</p>
+
+      <h2>💡 Interest: Tubuh Selalu Memberi Sinyal — Pertanyaannya, Kita Mau Dengarkan?</h2>
+      <p>Penelitian menunjukkan bahwa penyakit serius seperti diabetes tipe 2, hipertensi, bahkan beberapa jenis kanker sering dimulai dari gejala "ringan" yang diabaikan bertahun-tahun. Bukan karena gejalanya tidak ada — tapi karena kita tidak mengenalinya sebagai peringatan.</p>
+      <p>Sistem kesehatan preventif jauh lebih efektif (dan lebih murah!) dibandingkan menunggu kondisi memburuk. Ini bukan soal paranoid — ini soal melek kesehatan.</p>
+
+      <div class="art-img" style="background:linear-gradient(135deg,#e3f2fd,#bbdefb)">🏥</div>
+      <p style="font-size:0.8rem;color:var(--text-light);text-align:center">Ilustrasi: pemeriksaan rutin — investasi terbaik untuk kesehatan</p>
+
+      <h2>✅ Desire: 5 Tanda yang Jangan Kamu Abaikan</h2>
+      <h3>1. Nyeri Dada atau Sesak Napas Tiba-tiba</h3>
+      <p>Ini nomor satu. Nyeri dada yang muncul tiba-tiba, menjalar ke lengan atau rahang, disertai sesak — bisa jadi tanda serangan jantung. Bahkan sesak napas yang muncul tanpa sebab jelas pun perlu dievaluasi segera.</p>
+      <h3>2. Demam di Atas 39°C Lebih dari 3 Hari</h3>
+      <p>Flu biasa biasanya reda dalam 3–5 hari. Kalau demam tidak juga turun meski sudah minum antipiretik, itu sinyal ada infeksi yang lebih serius — bisa bakteri, dengue, atau kondisi lain yang butuh penanganan spesifik.</p>
+      <h3>3. Perubahan Buang Air Besar yang Drastis</h3>
+      <p>Diare atau sembelit yang tiba-tiba dan tidak biasa, apalagi disertai darah di tinja, adalah sinyal sistem pencernaan sedang bermasalah. Jangan tunggu lebih dari seminggu.</p>
+      <h3>4. Sakit Kepala yang Tidak Biasa</h3>
+      <p>Bukan sakit kepala biasa yang hilang dengan paracetamol. Yang perlu diwaspadai adalah sakit kepala yang "paling parah yang pernah kamu rasakan", muncul tiba-tiba seperti petir, atau disertai leher kaku dan sensitif terhadap cahaya.</p>
+      <h3>5. Kelelahan Ekstrem yang Tidak Wajar</h3>
+      <p>Capek setelah kerja itu normal. Tapi kelelahan yang tidak hilang meski sudah cukup tidur, disertai penurunan berat badan tanpa sebab, bisa jadi tanda anemia, masalah tiroid, atau kondisi serius lainnya.</p>
+
+      <div class="art-img" style="background:linear-gradient(135deg,#fce4ec,#f8bbd0)">❤️</div>
+      <p style="font-size:0.8rem;color:var(--text-light);text-align:center">Ilustrasi: pentingnya mengenali sinyal dari tubuh sendiri</p>
+
+      <h2>📞 Action: Jangan Tunggu Sampai "Tidak Tertahankan"</h2>
+      <p>Kalau kamu mengalami salah satu dari tanda di atas — atau ada gejala lain yang membuat kamu khawatir — <a class="internal-link" onclick="document.getElementById('lokasi').scrollIntoView({behavior:'smooth'});closeArticle()">Klinik Sawangan Medika buka 24 jam</a> dan siap melayani tanpa perlu janji sebelumnya.</p>
+      <p>Pemeriksaan dini bukan tanda "lebay" atau berlebihan. Itu tanda kamu menghargai kesehatan dan hidupmu. Dan itu pilihan yang sangat bijak.</p>
+      <div class="article-cta">
+        <p>🩺 Konsultasikan keluhanmu sekarang dengan dokter kami</p>
+        <a href="https://wa.me/6285811013505" target="_blank">Hubungi Dokter via WhatsApp →</a>
+      </div>
+    `
+  }
+];
+
+function openArticle(idx) {
+  const a = articles[idx];
+  document.getElementById('articleContent').innerHTML = `
+    <div style="background:var(--green-pale);padding:16px 20px;border-radius:8px;margin-bottom:20px;display:flex;align-items:center;gap:12px">
+      <span style="font-size:2.5rem">${a.emoji}</span>
+      <div>
+        <span style="background:var(--green-deep);color:white;font-size:0.7rem;font-weight:700;padding:3px 10px;border-radius:50px">${a.category}</span>
+        <div style="margin-top:4px;font-size:0.8rem;color:var(--text-light)">${a.date} · ${a.readTime}</div>
+      </div>
+    </div>
+    <h1>${a.title}</h1>
+    <div class="meta-desc">${a.metaDesc}</div>
+    ${a.content}
+  `;
+  document.getElementById('articleOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeArticle() {
+  document.getElementById('articleOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeArticleOnOverlay(e) {
+  if (e.target === document.getElementById('articleOverlay')) closeArticle();
+}
+
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+</script>
+</body>
+</html>
